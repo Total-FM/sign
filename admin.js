@@ -1,6 +1,6 @@
-import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=b3f051ea';
-import { KIND, PARTY, party, toWho, who } from './kinds.js?v=b3f051ea';
-import { READY, advance } from './forms.js?v=b3f051ea';
+import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=803910c6';
+import { KIND, PARTY, party, toWho, who } from './kinds.js?v=803910c6';
+import { READY, advance } from './forms.js?v=803910c6';
 
 const DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 const ST = { draft: 'مسودة', sent: 'بانتظار الفتح', viewed: 'اطّلع ولم يوقّع', changes: 'طلب تعديل', signed: 'موقّع', expired: 'انتهت المدة', cancelled: 'ملغى' };
@@ -52,7 +52,7 @@ function frame(active, ...body) {
 const head = (title, sub, ...acts) => h('.head', {}, h('div', {}, h('h1', {}, title), sub && h('p.hint', {}, sub)), acts.length > 0 && h('.ha', {}, ...acts));
 const TINT = ['a', 'b', 'c', 'd'], initials = n => { const w = n.replace(/^(جمعية ملاك|جمعية|شركة|مجمع|مؤسسة|برج|عمارة)\s+/g, '').trim().replace(/^ال(?=..)/, ''); return [...w][0] || '؟'; };
 const avatar = n => h('span.av.' + TINT[[...n].reduce((a, c) => a + c.codePointAt(0), 0) % 4], { 'aria-hidden': 'true' }, initials(n));
-const wait = () => D || show(h('.bar'), h('main', { 'aria-busy': 'true', 'aria-label': 'جارٍ التحميل' }, h('.sk', {}, Array.from({ length: 6 }, () => h('i')))));
+const wait = () => D || window.skeleton();
 function notices() {
   const s0 = seen(), list = feed(D || []).filter(e => ['signed', 'note', 'open'].includes(e.type)).slice(0, 25); ls.set('seen', String(Date.now()));
   const s = sheet('الإشعارات', list.length ? h('ul.feed', {}, list.map(e => feedRow(e, () => s.close(), e.at > s0))) : h('p.hint', {}, 'لا توجد إشعارات بعد. يظهر هنا فتح المستندات وتوقيعها والملاحظات عليها.'));
@@ -202,7 +202,7 @@ async function create(tplId) {
 
 /* ---------- محرر أماكن التوقيع ---------- */
 async function editor(id) {
-  show(h('p.boot', {}, 'جارٍ فتح المستند…')); let d, raw, pages; const box = h('.doc.edit');
+  window.skeleton('edit'); let d, raw, pages; const box = h('.doc.edit');
   try { [d, raw] = await Promise.all([api('GET', 'docs/' + id), api('GET', `docs/${id}/file/orig`, null, { raw: true })]); } catch (e) { return fail(e, () => go('docs')); }
   if (d.signed) return go('d-' + id);
   const fresh = d.status === 'draft' && !d.fields.length;

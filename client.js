@@ -1,9 +1,9 @@
-import { DEMO, FT, api, base, btn, bytes, busy, demoBar, fail, grp, h, icon, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=b3f051ea';
-import { party } from './kinds.js?v=b3f051ea';
+import { DEMO, FT, api, base, btn, bytes, busy, demoBar, fail, grp, h, icon, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=803910c6';
+import { party } from './kinds.js?v=803910c6';
 /* ---------- صفحة العميل ---------- */
 const ctop = (t, act) => [h('.bar'), h('.top', {}, h('div', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), h('span.hint', {}, t), act))];
 export async function client(tok, pin) {
-  show(...ctop(''), h('p.boot', {}, 'جارٍ فتح المستند…')); let d, raw; const o = { pin };
+  window.skeleton('sign'); let d, raw; const o = { pin };
   try { d = await api('GET', 's/' + tok, null, o); } catch (e) {
     if (e.code !== 'pin') return fail(e, e.net && (() => client(tok, pin)), ctop('')); const i = h('input', { type: 'text', id: 'pin', inputmode: 'numeric', maxlength: '6', dir: 'ltr', autocomplete: 'one-time-code', style: 'text-align:center;font-size:26px;letter-spacing:.3em' });
     return show(...ctop('مستند للتوقيع'), h('form.narrow', { style: 'padding-top:44px', onsubmit: v => { v.preventDefault(); client(tok, i.value.trim()); } }, h('h1', {}, 'أدخل رمز الدخول'), h('p', {}, 'أرسلته لك توتال لحماية المستند.'), i, h('p.err', { role: 'alert' }, pin ? e.message : ''), h('button.btn', { type: 'submit' }, 'فتح المستند')));
@@ -53,7 +53,7 @@ function done(tok, d, o, now) {
 export async function verify(code) {
   const i = h('input', { type: 'text', id: 'vc', dir: 'ltr', autocapitalize: 'characters', autocomplete: 'off', placeholder: 'XXXX-XXXX-XXXX', value: code || '', style: 'text-align:center;letter-spacing:.08em' }), form = m => h('form.narrow', { onsubmit: e => { e.preventDefault(); const c = i.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c) location.hash === '#v-' + c ? verify(c) : location.hash = 'v-' + c; } }, h('label.f', {}, 'رمز التحقق', i), m && h('p.err', { role: 'alert' }, m), h('button.btn', { type: 'submit' }, 'تحقّق'));
   if (!code) return show(...ctop('التحقق من مستند'), h('.hero', {}, h('.mark', {}, svg('shield')), h('h1', {}, 'التحقق من مستند موقّع'), h('p', {}, 'امسح الباركود الموجود في المستند، أو اكتب الرمز المطبوع في شهادة التوقيع.')), form());
-  show(...ctop(''), h('p.boot', {}, 'جارٍ التحقق…')); let d; try { d = await api('GET', 'v/' + code); } catch (e) { return show(...ctop('التحقق من مستند'), h('.hero.bad', {}, h('.mark', {}, svg('x')), h('h1', {}, e.status === 404 ? 'لم نجد هذا المستند' : 'تعذّر التحقق'), h('p', {}, e.message)), form()); }
+  window.skeleton('verify'); let d; try { d = await api('GET', 'v/' + code); } catch (e) { return show(...ctop('التحقق من مستند'), h('.hero.bad', {}, h('.mark', {}, svg('x')), h('h1', {}, e.status === 404 ? 'لم نجد هذا المستند' : 'تعذّر التحقق'), h('p', {}, e.message)), form()); }
   const res = h('div', { role: 'status' }), f = h('input', { type: 'file', accept: 'application/pdf,.pdf', onchange: async () => { if (!f.files[0]) return; const x = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.files[0].arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('') === d.hash; res.replaceChildren(h('.match.' + (x ? 'y' : 'n'), {}, x ? 'الملف مطابق للنسخة الموقّعة ولم يتغيّر.' : 'الملف مختلف عن النسخة الموقّعة: عُدّل بعد التوقيع أو ليس هو الملف نفسه.')); f.value = ''; } });
   show(...ctop('التحقق من مستند'), h('.hero', {}, h('.mark', {}, svg('check')), h('h1', {}, 'توقيع مسجّل لدى توتال'), h('p', {}, 'قارن البيانات التالية بالمستند الذي بين يديك.')), h('.narrow', {}, ticket(d.vcode, row('المستند', d.title), row(party(d).cert, d.client), row('الموقّع', d.name), row('وقت التوقيع', when(d.at)), row('الرقم المرجعي', d.ref)), h('label.drop', {}, svg('file'), 'افحص ملف PDF', h('small', {}, 'للتأكد أنه لم يُعدّل بعد التوقيع. الملف لا يغادر جهازك.'), f), res));
 }
