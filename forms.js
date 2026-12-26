@@ -1,4 +1,4 @@
-import { api, busy, h, icon, svg } from './ui.js?v=1fd73e1e';
+import { api, busy, h, icon, svg } from './ui.js?v=d863a49b';
 
 /* نماذج جاهزة تُعبّأ في النظام مباشرة */
 export const READY = [{ id: 'advance', title: 'سلفة تُخصم من الراتب', party: 'staff', kind: 'loan', text: 'تُحسب الأقساط تلقائيًا' }, { id: 'entry', title: 'تصريح دخول وحدة', party: 'owner', kind: 'entry', text: 'لإيقاف مشكلة تؤثر في المبنى' }];

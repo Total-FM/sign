@@ -182,3 +182,11 @@ main section>.card>textarea{border:0;border-radius:var(--r);display:block}main s
 .fm :is(input[type=date],input[type=time]){-webkit-appearance:none;appearance:none;min-width:0;width:100%;text-align:start}.fd.t-date,.fd.t-name{white-space:nowrap}
 
 header.app>img{object-fit:contain;object-position:right;flex:0 1 auto}a.icon{text-decoration:none}
+
+/* تأثير اللمس والضغط: نفس بوابة توتال */
+.rp{position:absolute!important;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;margin:0!important;z-index:0;width:auto!important;height:auto!important;background:none!important;display:block!important}.rp i{position:absolute;border-radius:50%;background:currentColor;opacity:0;transform:scale(.12);animation:rpl .58s cubic-bezier(.2,.7,.3,1)}@keyframes rpl{0%{opacity:.2;transform:scale(.12)}60%{opacity:.11}100%{opacity:0;transform:scale(1)}}
+:is(.line,.btn.sec,.btn.ghost,button.met,.menu button,.icon.round,.tabs button,.side nav a,.tabbar a,.side .qb,.chips button,.tpl-pick button,.feed button,.main,label.drop)>.rp i{background:var(--sky)}
+.btn,.icon,.fab,button.met,.pill,.tabs button,.quick span,.who span,.chips button,.tpl-pick button,label.drop,.tabbar a svg,.line .tile{transition:transform .32s cubic-bezier(.3,1.6,.5,1),background .18s,color .18s,border-color .18s}
+:is(.btn,.pill,label.drop,.tpl-pick button,.chips button).tch{transform:scale(.965);transition-duration:.09s}button.met.tch{transform:scale(.95);transition-duration:.09s}:is(.icon,.fab).tch,.tabs button.tch{transform:scale(.9);transition-duration:.09s}
+.btn.tch{background:var(--brand2)}.btn:is(.sec,.ghost).tch{background:var(--card)}.btn.red.tch{background:var(--rl)}.btn.wa.tch{background:#0A6A41}
+.line.tch,.menu button.tch,.side nav a.tch,.feed button.tch,.list tbody tr.tch{background:var(--card)}.line.tch .tile{transform:scale(.9);transition-duration:.09s}.tabbar a.tch svg{transform:scale(.82);transition-duration:.09s}:is(.quick,.who) button.tch span:not(.rp){transform:scale(.88);transition-duration:.09s}label.ck.tch,.link-b.tch,.dleg button.tch,.main.tch{opacity:.6}

@@ -1,6 +1,6 @@
-import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=1fd73e1e';
-import { KIND, PARTY, party, toWho, who } from './kinds.js?v=1fd73e1e';
-import { READY, openForm } from './forms.js?v=1fd73e1e';
+import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=d863a49b';
+import { KIND, PARTY, party, toWho, who } from './kinds.js?v=d863a49b';
+import { READY, openForm } from './forms.js?v=d863a49b';
 
 const PORTAL = 'https://total-fm.github.io/', DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 const ST = { draft: 'مسودة', sent: 'بانتظار الفتح', viewed: 'اطّلع ولم يوقّع', changes: 'طلب تعديل', signed: 'موقّع', expired: 'انتهت المدة', cancelled: 'ملغى' };
