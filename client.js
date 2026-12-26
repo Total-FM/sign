@@ -1,5 +1,5 @@
-import { DEMO, FT, api, base, btn, bytes, busy, demoBar, fail, grp, h, icon, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=81637ae2';
-import { party } from './kinds.js?v=81637ae2';
+import { DEMO, FT, api, base, btn, bytes, busy, demoBar, fail, grp, h, icon, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=1fd73e1e';
+import { party } from './kinds.js?v=1fd73e1e';
 /* ---------- صفحة العميل ---------- */
 const ctop = (t, act) => [h('.bar'), h('.top', {}, h('div', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), h('span.hint', {}, t), act))];
 export async function client(tok, pin) {

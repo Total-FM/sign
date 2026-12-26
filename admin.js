@@ -1,8 +1,8 @@
-import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=81637ae2';
-import { KIND, PARTY, party, toWho, who } from './kinds.js?v=81637ae2';
-import { READY, openForm } from './forms.js?v=81637ae2';
+import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=1fd73e1e';
+import { KIND, PARTY, party, toWho, who } from './kinds.js?v=1fd73e1e';
+import { READY, openForm } from './forms.js?v=1fd73e1e';
 
-const DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
+const PORTAL = 'https://total-fm.github.io/', DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 const ST = { draft: 'مسودة', sent: 'بانتظار الفتح', viewed: 'اطّلع ولم يوقّع', changes: 'طلب تعديل', signed: 'موقّع', expired: 'انتهت المدة', cancelled: 'ملغى' };
 const open = d => ['sent', 'viewed', 'changes'].includes(d.state);
 const chip = s => h('span.st.' + s, {}, ST[s]);
@@ -44,8 +44,8 @@ function frame(active, ...body) {
   const item = ([k, l, i]) => h('a', { href: '#' + k, onclick: e => { e.preventDefault(); go(k); }, 'aria-current': k === active ? 'page' : null }, svg(i), h('span', {}, l));
   const n = fresh().length, bell = icon('bell', n ? `الإشعارات: ${n} جديدة` : 'الإشعارات', notices, '.round'); if (n) bell.append(h('b.dot', {}, String(n)));
   show(h('.bar'), demoBar(), h('.shell', {},
-    h('aside.side', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), btn('مستند جديد', () => go('new'), 'wide', 'plus'), h('button.qb', { type: 'button', onclick: quick }, svg('search'), 'بحث سريع', h('span.kb', {}, /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K')), h('nav', { 'aria-label': 'القائمة' }, NAV.map(item), h('hr'), item(['v', 'التحقق من مستند', 'shield']), item(['setup', 'الإعدادات', 'gear']))),
-    h('.page', {}, h('header.app', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), h('span.m', {}, icon('search', 'بحث سريع', quick, '.round')), bell, h('span.m', {}, icon('gear', 'الإعدادات', () => go('setup'), '.round'))), ...body),
+    h('aside.side', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), btn('مستند جديد', () => go('new'), 'wide', 'plus'), h('button.qb', { type: 'button', onclick: quick }, svg('search'), 'بحث سريع', h('span.kb', {}, /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K')), h('nav', { 'aria-label': 'القائمة' }, NAV.map(item), h('hr'), item(['v', 'التحقق من مستند', 'shield']), item(['setup', 'الإعدادات', 'gear']), h('a', { href: PORTAL }, svg('grid'), h('span', {}, 'بوابة الأنظمة')))),
+    h('.page', {}, h('header.app', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), h('span.m', {}, h('a.icon.round', { href: PORTAL, 'aria-label': 'بوابة الأنظمة', title: 'بوابة الأنظمة' }, svg('grid'))), h('span.m', {}, icon('search', 'بحث سريع', quick, '.round')), bell, h('span.m', {}, icon('gear', 'الإعدادات', () => go('setup'), '.round'))), ...body),
     h('nav.tabbar', { 'aria-label': 'القائمة' }, NAV.slice(0, 2).map(item), h('button.fab', { type: 'button', 'aria-label': 'مستند جديد', onclick: () => go('new') }, svg('plus')), NAV.slice(2).map(item))));
   document.title = (n ? `(${n}) ` : '') + 'توقيع توتال';
 }

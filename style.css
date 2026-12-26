@@ -180,3 +180,5 @@ main section>.card>textarea{border:0;border-radius:var(--r);display:block}main s
 .tpl-pick button[hidden],label.f[hidden],div.f[hidden]{display:none}.bp{display:flex;align-items:baseline;gap:7px;margin-top:14px}.bp b{font-size:28px;line-height:1.1;color:var(--head)}.bp span{font-size:14px;color:var(--grey)}.people li>.st{flex:none}
 .fm h2{font-size:15px;font-weight:700;color:var(--teal);margin:0}.fm h2:not(:first-child){margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}.fm .hint{margin:-8px 2px 0}.fm .hint:empty{display:none}.plan{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:13px;padding:12px 14px}.plan[hidden]{display:none}.plan svg{width:22px;height:22px;flex:none;color:var(--teal)}.plan span{display:grid;gap:1px}.plan strong{font-size:15px;color:var(--head)}.plan small{font-size:13.5px;color:var(--grey)}
 .fm :is(input[type=date],input[type=time]){-webkit-appearance:none;appearance:none;min-width:0;width:100%;text-align:start}.fd.t-date,.fd.t-name{white-space:nowrap}
+
+header.app>img{object-fit:contain;object-position:right;flex:0 1 auto}a.icon{text-decoration:none}
