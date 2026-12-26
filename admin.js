@@ -1,6 +1,6 @@
-import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=803910c6';
-import { KIND, PARTY, party, toWho, who } from './kinds.js?v=803910c6';
-import { READY, advance } from './forms.js?v=803910c6';
+import { DEMO, FT, api, ask, base, btn, busy, bytes, card, copy, day, demoBar, detect, fail, grp, h, icon, line, ls, pad, row, save, sheet, show, svg, toast, viewer, when } from './ui.js?v=81637ae2';
+import { KIND, PARTY, party, toWho, who } from './kinds.js?v=81637ae2';
+import { READY, openForm } from './forms.js?v=81637ae2';
 
 const DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 const ST = { draft: 'مسودة', sent: 'بانتظار الفتح', viewed: 'اطّلع ولم يوقّع', changes: 'طلب تعديل', signed: 'موقّع', expired: 'انتهت المدة', cancelled: 'ملغى' };
@@ -63,7 +63,7 @@ const feedRow = (e, close, isNew) => h('li' + (isNew ? '.new' : ''), {}, h('butt
 // بحث واحد في المستندات والعملاء والأوامر
 function quick() {
   if (document.querySelector('dialog[open]')) return; const box = h('.qs'), run = f => () => { s.close(); f(); };
-  const CMD = [['مستند جديد', 'plus', 'navy', () => go('new')], ['ما يحتاج متابعة', 'clock', 'amber', () => go('docs-attn')], ['القوالب', 'tpl', 'teal', () => go('templates')], ['سلفة موظف', 'sheet', 'amber', () => go('form-advance')], ['الموقّعون', 'users', 'sky', () => go('clients')], ['التحقق من مستند', 'shield', 'teal', () => go('v')], ['الإعدادات', 'gear', 'grey', () => go('setup')]];
+  const CMD = [['مستند جديد', 'plus', 'navy', () => go('new')], ['ما يحتاج متابعة', 'clock', 'amber', () => go('docs-attn')], ['القوالب', 'tpl', 'teal', () => go('templates')], ['سلفة موظف', 'sheet', 'amber', () => go('form-advance')], ['تصريح دخول وحدة', 'home', 'sky', () => go('form-entry')], ['الموقّعون', 'users', 'sky', () => go('clients')], ['التحقق من مستند', 'shield', 'teal', () => go('v')], ['الإعدادات', 'gear', 'grey', () => go('setup')]];
   const fill = q => { q = q.trim().toLowerCase(); const m = (...t) => t.join(' ').toLowerCase().includes(q), A = (D || []).filter(d => m(d.title, d.client, d.ref, d.signer)).sort((a, b) => last(b) - last(a)).slice(0, q ? 6 : 3), C = q ? clients().filter(c => m(c.name, c.phone)).slice(0, 3) : [], K = CMD.filter(c => m(c[0]));
     const part = (t, r) => r.length > 0 && [h('h3', {}, t), ...r]; box.replaceChildren(...[part(q ? 'المستندات' : 'آخر المستندات', A.map(d => line(avatar(d.client), 'none', d.title, d.client, chip(d.state), run(() => go('d-' + d.id))))), part('الموقّعون', C.map(c => line(avatar(c.name), 'none', c.name, `${PARTY[c.party].one} · ${docsN(c.n)}`, null, run(() => { V.q = c.name; V.kind = ''; V.party = ''; go('docs'); })))), part('انتقال سريع', K.map(([l, i, t, f]) => line(i, t, l, null, null, run(f))))].flat().filter(Boolean));
     if (!box.children.length) box.append(h('p.empty', {}, 'لا توجد نتيجة. جرّب جزءًا من العنوان أو الاسم.')); };
@@ -259,7 +259,7 @@ async function send(d, F) {
       s.close(); if (batch) { go('b-' + batch); if (bad.length) ask('لم تكتمل بعض الروابط', `تعذّر إنشاء رابط لـ: ${bad.join('، ')}. أضفهم من «نسخة جديدة» في صفحة المستند.`, 'حسنًا'); } else { just = d.id; go('d-' + d.id); }
     } catch (e) { err.textContent = e.message; }
   }), 'wide', 'send');
-  const s = sheet('مراجعة وإرسال', steps(2), h('dl', {}, row('المستند', d.title), row(party(d).cert, [d.client, d.phone].filter(Boolean).join('، ')), row('مواضع التوقيع', num(n, 'موضع واحد', 'موضعان', 'مواضع', 'موضعًا'))), miss.length > 0 && h('p.hint', {}, `لم تُضف ${miss.join(' و')} في الإعدادات. يمكنك الإرسال الآن، ولن تظهر الخانة عند التوقيع.`), d.kind !== 'loan' && add, mb, h('.two', {}, h('label.f', {}, 'صلاحية الرابط', days), h('label.f', {}, 'رمز دخول (اختياري)', pin)), h('p.hint', {}, d.party === 'staff' ? 'مستندات الموظفين فيها بيانات خاصة، فننصح برمز دخول. أرسله في رسالة منفصلة.' : 'رمز الدخول يحمي المستند إذا وصل الرابط لغير صاحبه. أرسله في رسالة منفصلة.'), err, b);
+  const s = sheet('مراجعة وإرسال', steps(2), h('dl', {}, row('المستند', d.title), row(party(d).cert, [d.client, d.phone].filter(Boolean).join('، ')), row('مواضع التوقيع', num(n, 'موضع واحد', 'موضعان', 'مواضع', 'موضعًا'))), miss.length > 0 && h('p.hint', {}, `لم تُضف ${miss.join(' و')} في الإعدادات. يمكنك الإرسال الآن، ولن تظهر الخانة عند التوقيع.`), !READY.some(r => r.kind === d.kind) && add, mb, h('.two', {}, h('label.f', {}, 'صلاحية الرابط', days), h('label.f', {}, 'رمز دخول (اختياري)', pin)), h('p.hint', {}, d.party === 'staff' ? 'مستندات الموظفين فيها بيانات خاصة، فننصح برمز دخول. أرسله في رسالة منفصلة.' : 'رمز الدخول يحمي المستند إذا وصل الرابط لغير صاحبه. أرسله في رسالة منفصلة.'), err, b);
 }
 
 /* ---------- الإرسال الجماعي ---------- */
@@ -313,7 +313,7 @@ function saveTpl(d) {
   const s = sheet('حفظ كقالب', h('p', {}, 'يُحفظ الملف الأصلي مع أماكن التوقيع، لتستخدمه مع آخرين دون إعادة التحديد.'), h('label.f', {}, 'اسم القالب', t), err, b);
 }
 function dup(d) {
-  if (d.kind === 'loan') return go('form-advance');
+  const R = READY.find(r => r.kind === d.kind); if (R) return go('form-' + R.id);
   const c = h('input', { type: 'text', id: 'dc', maxlength: '80' }), p = h('input', { type: 'tel', id: 'dp', dir: 'ltr' }), t = h('input', { type: 'text', id: 'dt', maxlength: '120', value: d.title }), err = h('p.err', { role: 'alert' });
   const b = btn('إنشاء النسخة', () => busy(b, async () => { try { const r = await api('POST', 'docs/from/' + d.id, { title: t.value, client: c.value, phone: p.value, kind: d.kind, party: d.party }); D = null; s.close(); go('e-' + r.id); } catch (e) { err.textContent = e.message; } }), 'wide'), s = sheet('نسخة لشخص آخر', h('p.hint', {}, 'نفس الملف ونفس أماكن التوقيع. تأكد أن نص الملف لا يحمل الاسم السابق.'), h('label.f', {}, 'العنوان', t), h('label.f', {}, party(d).name, c), h('label.f', {}, 'الجوال (اختياري)', p), err, b);
 }
@@ -354,6 +354,6 @@ export async function admin(x) {
   try {
     if (!D) { const m = await api('GET', 'me'); if (m.setup || !m.auth) return login(m.setup); }
     const [, k, a] = /^([a-z]+)?(?:-(.+))?$/.exec(x) || [];
-    return await ({ docs: () => docs(a), d: () => detail(a), b: () => batch(a), e: () => editor(a), new: () => create(a), templates, form: async () => { wait(); if (!D) await load(); return advance({ frame, go, people: clients().filter(c => c.party === 'staff'), created: () => { D = null; } }); }, clients: people, setup })[k]?.() ?? (k && k !== 'home' && ['docs', 'd', 'b', 'e', 'new', 'templates', 'form', 'clients', 'setup'].includes(k) ? null : await home());
+    return await ({ docs: () => docs(a), d: () => detail(a), b: () => batch(a), e: () => editor(a), new: () => create(a), templates, form: async () => { wait(); if (!D) await load(); return openForm(a, { frame, go, people: clients(), created: () => { D = null; } }); }, clients: people, setup })[k]?.() ?? (k && k !== 'home' && ['docs', 'd', 'b', 'e', 'new', 'templates', 'form', 'clients', 'setup'].includes(k) ? null : await home());
   } catch (e) { if (e.code === 'auth') { D = null; return login(false); } console.error(e); fail(e, () => admin(x)); }
 }
